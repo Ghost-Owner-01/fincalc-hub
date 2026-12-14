@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPS Tax &amp; Retirement Corpus Calculator</title>
+<style>
+:root{--bg:#0e1526;--card:#141d33;--line:#263352;--text:#eef3ff;--muted:#9fb0d0;--accent:#4f8cff;--green:#2ec27e;--amber:#f5b942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px}h1{font-size:clamp(20px,3vw,28px);margin:8px 0 4px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}input,select{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0b1220;color:var(--text);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}.err{color:#ff8a80;font-size:12px;min-height:16px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}.kpi{background:#0b1220;border:1px solid var(--line);border-radius:11px;padding:10px}.kpi b{display:block;font-size:20px;word-break:break-word}.kpi span{font-size:12px;color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:#0b1220;overflow:hidden;display:flex;margin:8px 0 4px}.bar i{display:block;height:100%}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}
+.note{font-size:12px;color:var(--muted);margin-top:10px}@media(max-width:480px){.wrap{padding:12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>NPS Tax &amp; Retirement Corpus Calculator</h1>
+<p class="sub">See how much your monthly NPS contribution grows, how much tax it saves today, and what it is worth after inflation.</p>
+<div class="grid">
+<section class="card" aria-labelledby="in">
+<h2 id="in">Your inputs</h2>
+<label for="p">Monthly NPS investment (₹)</label><input id="p" type="number" inputmode="decimal" min="500" max="500000" step="500" value="5000"><span class="err" id="e-p"></span>
+<label for="y">Years until retirement</label><input id="y" type="number" inputmode="numeric" min="1" max="50" step="1" value="25"><span class="err" id="e-y"></span>
+<label for="r">Expected annual return (%)</label><input id="r" type="number" inputmode="decimal" min="1" max="20" step="0.5" value="10"><span class="err" id="e-r"></span>
+<label for="t">Your income tax slab (%)</label>
+<select id="t"><option value="0.20">20% (income ₹12–24 lakh, new regime)</option><option value="0.30" selected>30% (income above ₹24 lakh, new regime)</option><option value="0.00">0% (no tax, new regime)</option></select>
+<label for="i">Expected inflation (%)</label><input id="i" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="6"><span class="err" id="e-i"></span>
+</section>
+<section class="card" aria-labelledby="out">
+<h2 id="out">Results</h2>
+<div class="kpis">
+<div class="kpi"><b id="corpus">–</b><span>Retirement corpus</span></div>
+<div class="kpi"><b id="invested">–</b><span>Total invested</span></div>
+<div class="kpi"><b id="gains">–</b><span>Investment gains</span></div>
+<div class="kpi"><b id="taxsaved">–</b><span>Tax saved this year (80CCD)</span></div>
+<div class="kpi"><b id="real">–</b><span>Corpus in today's money</span></div>
+<div class="kpi"><b id="pension">–</b><span>Monthly income at 4% withdrawal</span></div>
+</div>
+<div class="bar" aria-hidden="true"><i id="b1" style="background:var(--accent)"></i><i id="b2" style="background:var(--green)"></i></div>
+<div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Invested</span><span><i class="dot" style="background:var(--green)"></i>Gains</span></div>
+<table aria-label="Year-by-year growth"><thead><tr><th>Year</th><th>Invested so far</th><th>Corpus</th><th>Value today's money</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Assumptions: monthly compounding, contributions at the start of each month, constant return and inflation. Section 80CCD(1B) gives an extra ₹50,000 deduction; the tax saving shown is that ₹50,000 times your slab. Tax rules and annuity rates change; treat this as an estimate, not advice.</p>
+</section>
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+var ids=['p','y','r','i'];function v(id){return parseFloat(document.getElementById(id).value)}
+function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function calc(p,y,r,i,slab){var m=r/1200,n=Math.round(y*12);var corpus=p===0?0:p*((Math.pow(1+m,n)-1)/m)*(1+m);var invested=p*n;
+var real=corpus/Math.pow(1+i/100,y);return{corpus:corpus,invested:invested,gains:corpus-invested,real:real,pension:corpus*0.04/12,tax:50000*slab,rows:[]};
+}
+function row(acc,p,m,i,yr){var n=Math.round(yr*12);var c=p*((Math.pow(1+m,n)-1)/m)*(1+m);acc.push([yr,p*n,c,c/Math.pow(1+i/100,yr)]);return acc}
+function validate(id,min,max,label){var x=v(id),e=document.getElementById('e-'+id);if(isNaN(x)||x<min||x>max){e.textContent=label+' must be between '+min+' and '+max+'.';return null}e.textContent='';return x}
+function update(){var p=validate('p',500,500000,'Monthly investment'),y=validate('y',1,50,'Years'),r=validate('r',1,20,'Return'),i=validate('i',0,15,'Inflation');
+var res=calc(5000,25,10,6,0.3);if(p===null||y===null||r===null||i===null){document.getElementById('rows').innerHTML='';return}
+res=calc(p,y,r,i,parseFloat(document.getElementById('t').value));
+document.getElementById('corpus').textContent=fmt(res.corpus);document.getElementById('invested').textContent=fmt(res.invested);document.getElementById('gains').textContent=fmt(res.gains);
+document.getElementById('taxsaved').textContent=fmt(res.tax);document.getElementById('real').textContent=fmt(res.real);document.getElementById('pension').textContent=fmt(res.pension);
+var tot=res.corpus||1;document.getElementById('b1').style.width=(res.invested/tot*100).toFixed(1)+'%';document.getElementById('b2').style.width=(res.gains/tot*100).toFixed(1)+'%';
+var acc=[],m=r/1200,step=y<=12?1:(y<=30?3:5);for(var yr=step;yr<y;yr+=step)row(acc,p,m,i,yr);row(acc,p,m,i,y);
+document.getElementById('rows').innerHTML=acc.map(function(a){return '<tr><td>'+a[0]+'</td><td>'+fmt(a[1])+'</td><td>'+fmt(a[2])+'</td><td>'+fmt(a[3])+'</td></tr>'}).join('');
+document.body.dataset.result=String(Math.round(res.corpus))}
+['p','y','r','t','i'].forEach(function(id){document.getElementById(id).addEventListener('input',update)});update();
+})();
+</script>
+</body>
+</html>
