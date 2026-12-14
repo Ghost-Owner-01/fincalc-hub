@@ -53,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{pa
 function v(id){return parseFloat(document.getElementById(id).value)}
 function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
 function netPerMonth(rate,hpd,dpw,off,exp,tax){var hours=hpd*dpw*(52-off);var gross=rate*hours/12;var net=(gross-exp)*(1-tax/100);return{gross:gross,net:net,year:net*12,hours:hours,eff:net*12/hours}}
-function validate(id,min,max,label){var x=v(id),e=document.getElementById('e-'+id);if(isNaN(x)||x<min||x>max){e.textContent=label+' must be between '+min+' and +max+'.';
+function validate(id,min,max,label){var x=v(id),e=document.getElementById('e-'+id);if(isNaN(x)||x<min||x>max){e.textContent=label+' must be between '+min+' and '+max+'.';
 e.textContent=label+' must be between '+min+' and '+max+'.';return null}e.textContent='';return x}
 function update(){var a=['rate','hpd','dpw','off','exp','tax','target'].map(function(id){return null});var lim={rate:[50,100000,'Hourly rate'],hpd:[0.5,16,'Billable hours'],dpw:[1,7,'Working days'],off:[0,26,'Weeks off'],exp:[0,500000,'Expenses'],tax:[0,50,'Tax share'],target:[0,2000000,'Target']},ok=true;
 Object.keys(lim).forEach(function(id){var r=validate(id,lim[id][0],lim[id][1],lim[id][2]);if(r===null)ok=false;a[Object.keys(lim).indexOf(id)]=r});
@@ -62,7 +62,7 @@ var rate=a[0],hpd=a[1],dpw=a[2],off=a[3],exp=a[4],tax=a[5],target=a[6],r=netPerM
 document.getElementById('month').textContent=fmt(r.gross);document.getElementById('netm').textContent=fmt(r.net);document.getElementById('year').textContent=fmt(r.year);
 document.getElementById('eff').textContent=fmt(r.eff)+'/h';document.getElementById('util').textContent=Math.round(hpd*dpw/40*100)+'%';
 var need=target>0?(target*12/(1-tax/100)+exp*12)/r.hours:0;document.getElementById('need').textContent=target>0?fmt(need)+'/h':'–';
-document.getElementById('verdict').innerHTML=target>0?(need>rate?'<span class="flag">Your target needs about '+fmt(need)+' per hour, '+(need/rate-1)*100+' above your current rate.':'Your current rate already covers your target.':'';
+document.getElementById('verdict').innerHTML = target > 0 ? (need > rate ? '<span class="flag">Your target needs about ' + fmt(need) + ' per hour, ' + Math.round((need / rate - 1) * 100) + '% above your current rate.</span>' : 'Your current rate already covers your target.') : '';
 var rows=[],start=Math.max(50,rate*0.6);for(var k=0;k<6;k++){var rr=netPerMonth(Math.round(start+k*rate*0.2),hpd,dpw,off,exp,tax);rows.push('<tr><td>'+fmt(start+k*rate*0.2)+'/h</td><td>'+fmt(rr.gross)+'</td><td>'+fmt(rr.net)+'</td><td>'+fmt(rr.year)+'</td></tr>')}
 document.getElementById('rows').innerHTML=rows.join('');document.body.dataset.result=String(Math.round(r.net));}
 ['rate','hpd','dpw','off','exp','tax','target'].forEach(function(id){document.getElementById(id).addEventListener('input',update)});update();
