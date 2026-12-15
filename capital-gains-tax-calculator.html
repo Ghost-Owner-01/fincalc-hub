@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital Gains Tax Calculator</title>
+<meta name="description" content="Estimate tax on an investment sale using your cost basis, sale price, and estimated tax rate.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f1115;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:26px;margin:6px 0}h2{font-size:18px;margin:26px 0 10px}h3{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{background:#151922;border:1px solid #262c37;border-radius:12px;padding:12px}
+.field label{display:block;font-size:13px;color:#aab4c0;margin-bottom:6px}
+input[type=number]{width:100%;box-sizing:border-box;font-size:18px;padding:8px 10px;border-radius:8px;border:1px solid #333a47;background:#0f1115;color:#e6edf3}
+.err{color:#ff8a80;font-size:13px;min-height:1.1em;margin-top:4px}
+.hint{color:#8a94a3;font-size:13px;margin-top:4px}
+.kpi{background:#151922;border:1px solid #262c37;border-radius:12px;padding:14px}
+.kpi span{display:block;font-size:13px;color:#aab4c0}
+.kpi b{display:block;font-size:24px;color:#7ee0a3;margin-top:4px;overflow-wrap:anywhere}
+.ad-slot{margin:16px 0;min-height:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid #262c37;text-align:right;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left}
+.note{color:#aab4c0;font-size:14px}li{margin:4px 0}
+a[data-nova-guide]{color:#7ee0a3;font-weight:600}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.kpi b{font-size:18px}h1{font-size:22px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the capital gain calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator subtracts your cost basis from the sale price and treats a negative result as zero."}}, {"@type": "Question", "name": "How do I choose the tax rate?", "acceptedAnswer": {"@type": "Answer", "text": "Enter an estimated rate that reflects the applicable tax rules for your location and circumstances."}}, {"@type": "Question", "name": "Is this my exact tax bill?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a simplified estimate and does not account for all tax rules or your full financial situation."}}]}</script>
+</head>
+<body>
+<main class="wrap">
+<header><h1>Capital Gains Tax Calculator</h1><p>Estimate tax on an investment sale using your cost basis, sale price, and estimated tax rate.</p></header>
+<section class="grid" aria-label="Your numbers"><div class="field"><label for="sale_price">Sale price ($)</label><input type="number" id="sale_price" min="0" max="1000000" step="1" value="10000" inputmode="decimal"><div class="err" id="e_sale_price" role="alert"></div></div><div class="field"><label for="cost_basis">Cost basis ($)</label><input type="number" id="cost_basis" min="0" max="1000000" step="1" value="6000" inputmode="decimal"><div class="err" id="e_cost_basis" role="alert"></div><div class="hint">What you paid, including eligible purchase costs.</div></div><div class="field"><label for="tax_rate">Estimated tax rate (%)</label><input type="number" id="tax_rate" min="0" max="100" step="1" value="15" inputmode="decimal"><div class="err" id="e_tax_rate" role="alert"></div><div class="hint">Enter the rate as a percent.</div></div></section>
+<section class="grid" aria-label="Results"><div class="kpi"><span>Taxable gain before exemptions</span><b data-kpi="capital_gain">-</b></div><div class="kpi"><span>Estimated tax</span><b data-kpi="estimated_tax">-</b></div><div class="kpi"><span>Gain after estimated tax</span><b data-kpi="after_tax_gain">-</b></div></section>
+<div data-nova-ad="banner" class="ad-slot" aria-label="advertisement"><script async="async" data-cfasync="false" src="https://bauval.org/21/9b05ce60596e9f6cdb6f351f2e383499"></script></div>
+<section><h2>Sale estimate</h2><table><thead><tr><th>Part</th><th>Per month</th><th>Per year</th></tr></thead><tbody><tr><td>Estimated tax</td><td data-cell="0-0">-</td><td data-cell="0-1">-</td></tr><tr><td>Gain after estimated tax</td><td data-cell="1-0">-</td><td data-cell="1-1">-</td></tr></tbody></table></section>
+<section><h2>How it works</h2><ul class="note"><li>The estimate applies the entered rate to the positive difference between sale price and cost basis; a loss is treated as zero taxable gain.</li><li>This simplified estimate does not account for jurisdiction-specific rules, holding period, exemptions, deductions, other income, or additional taxes. Consult a qualified tax professional for advice.</li></ul></section>
+<section><h2>Questions people ask</h2><h3>How is the capital gain calculated?</h3><p>The calculator subtracts your cost basis from the sale price and treats a negative result as zero.</p><h3>How do I choose the tax rate?</h3><p>Enter an estimated rate that reflects the applicable tax rules for your location and circumstances.</p><h3>Is this my exact tax bill?</h3><p>No. It is a simplified estimate and does not account for all tax rules or your full financial situation.</p></section>
+<p><a data-nova-guide href="https://novafinancehub810.blogspot.com/search?q=capital+gains+tax+calculator" target="_blank" rel="noopener">Read the full guide</a></p>
+<p class="note">Estimates only, based on the numbers you type. This is not financial, tax or legal advice.</p>
+</main>
+<script>var E={"capital_gain": "max(0,sale_price-cost_basis)", "estimated_tax": "capital_gain*tax_rate/100", "after_tax_gain": "capital_gain-estimated_tax", "row_0_0": "estimated_tax/12", "row_0_1": "estimated_tax", "row_1_0": "after_tax_gain/12", "row_1_1": "after_tax_gain"};
+var F={"capital_gain":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"estimated_tax":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"after_tax_gain":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"row_0_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_0_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'}};
+var ln=Math.log,pow=Math.pow,sqrt=Math.sqrt,min=Math.min,max=Math.max,abs=Math.abs,floor=Math.floor,ceil=Math.ceil,exp=Math.exp,round=function(v,n){var m=Math.pow(10,n||0);return Math.round(v*m)/m};
+function calc(){var v={},ok=true;
+var x=parseFloat(document.getElementById("sale_price").value),m=document.getElementById("e_sale_price");
+if(isNaN(x)||x<0||x>1000000){m.textContent="Sale price must be between 0 and 1000000.";ok=false}else{m.textContent='';v["sale_price"]=x}
+var x=parseFloat(document.getElementById("cost_basis").value),m=document.getElementById("e_cost_basis");
+if(isNaN(x)||x<0||x>1000000){m.textContent="Cost basis must be between 0 and 1000000.";ok=false}else{m.textContent='';v["cost_basis"]=x}
+var x=parseFloat(document.getElementById("tax_rate").value),m=document.getElementById("e_tax_rate");
+if(isNaN(x)||x<0||x>100){m.textContent="Estimated tax rate must be between 0 and 100.";ok=false}else{m.textContent='';v["tax_rate"]=x}
+if(!ok){return}var names=Object.keys(v),r=null;try{r=(new Function(names.join(","),"var out={};var capital_gain=eval(E[\"capital_gain\"]);out[\"capital_gain\"]=capital_gain;var estimated_tax=eval(E[\"estimated_tax\"]);out[\"estimated_tax\"]=estimated_tax;var after_tax_gain=eval(E[\"after_tax_gain\"]);out[\"after_tax_gain\"]=after_tax_gain;var row_0_0=eval(E[\"row_0_0\"]);out[\"row_0_0\"]=row_0_0;var row_0_1=eval(E[\"row_0_1\"]);out[\"row_0_1\"]=row_0_1;var row_1_0=eval(E[\"row_1_0\"]);out[\"row_1_0\"]=row_1_0;var row_1_1=eval(E[\"row_1_1\"]);out[\"row_1_1\"]=row_1_1;return out;")).apply(null,names.map(function(n){return v[n]}))}catch(err){return}
+var k=document.querySelector('[data-kpi="capital_gain"]');if(r&&k){k.textContent=F["capital_gain"](r["capital_gain"])}
+var k=document.querySelector('[data-kpi="estimated_tax"]');if(r&&k){k.textContent=F["estimated_tax"](r["estimated_tax"])}
+var k=document.querySelector('[data-kpi="after_tax_gain"]');if(r&&k){k.textContent=F["after_tax_gain"](r["after_tax_gain"])}
+var t=document.querySelector('[data-cell="0-0"]');if(r&&t){t.textContent=F["row_0_0"](r["row_0_0"])}
+var t=document.querySelector('[data-cell="0-1"]');if(r&&t){t.textContent=F["row_0_1"](r["row_0_1"])}
+var t=document.querySelector('[data-cell="1-0"]');if(r&&t){t.textContent=F["row_1_0"](r["row_1_0"])}
+var t=document.querySelector('[data-cell="1-1"]');if(r&&t){t.textContent=F["row_1_1"](r["row_1_1"])}
+}['input','change'].forEach(function(ev){document.querySelectorAll('input[type=number]').forEach(function(el){el.addEventListener(ev,calc)})});calc();</script>
+</body>
+</html>
