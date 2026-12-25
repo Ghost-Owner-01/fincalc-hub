@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Payoff Calculator</title>
+<meta name="description" content="Estimate your payoff time and interest using your balance, APR, and monthly payment.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f1115;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:26px;margin:6px 0}h2{font-size:18px;margin:26px 0 10px}h3{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{background:#151922;border:1px solid #262c37;border-radius:12px;padding:12px}
+.field label{display:block;font-size:13px;color:#aab4c0;margin-bottom:6px}
+input[type=number]{width:100%;box-sizing:border-box;font-size:18px;padding:8px 10px;border-radius:8px;border:1px solid #333a47;background:#0f1115;color:#e6edf3}
+.err{color:#ff8a80;font-size:13px;min-height:1.1em;margin-top:4px}
+.hint{color:#8a94a3;font-size:13px;margin-top:4px}
+.kpi{background:#151922;border:1px solid #262c37;border-radius:12px;padding:14px}
+.kpi span{display:block;font-size:13px;color:#aab4c0}
+.kpi b{display:block;font-size:24px;color:#7ee0a3;margin-top:4px;overflow-wrap:anywhere}
+.ad-slot{margin:16px 0;min-height:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid #262c37;text-align:right;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left}
+.note{color:#aab4c0;font-size:14px}li{margin:4px 0}
+a[data-nova-guide]{color:#7ee0a3;font-weight:600}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.kpi b{font-size:18px}h1{font-size:22px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does this calculator estimate payoff time?", "acceptedAnswer": {"@type": "Answer", "text": "It estimates first-month interest from your balance and APR, subtracts that from your monthly payment, then divides the balance by the estimated principal payment."}}, {"@type": "Question", "name": "Why must my payment exceed monthly interest?", "acceptedAnswer": {"@type": "Answer", "text": "If the payment does not cover estimated interest, the balance may not decrease, so this payoff estimate cannot be calculated meaningfully."}}, {"@type": "Question", "name": "Is the result an exact payoff schedule?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a planning estimate; your issuer’s interest method, payment dates, and future card activity can change the actual payoff."}}]}</script>
+</head>
+<body>
+<main class="wrap">
+<header><h1>Credit Card Payoff Calculator</h1><p>Estimate your payoff time and interest using your balance, APR, and monthly payment.</p></header>
+<section class="grid" aria-label="Your numbers"><div class="field"><label for="balance">Credit card balance ($)</label><input type="number" id="balance" min="0" max="1000000" step="1" value="5000" inputmode="decimal"><div class="err" id="e_balance" role="alert"></div><div class="hint">Enter your current balance.</div></div><div class="field"><label for="apr">Annual percentage rate (%)</label><input type="number" id="apr" min="0" max="100" step="0.1" value="18" inputmode="decimal"><div class="err" id="e_apr" role="alert"></div><div class="hint">Enter your card’s annual APR.</div></div><div class="field"><label for="monthly_payment">Monthly payment ($)</label><input type="number" id="monthly_payment" min="1" max="1000000" step="1" value="200" inputmode="decimal"><div class="err" id="e_monthly_payment" role="alert"></div><div class="hint">Payment must exceed the estimated monthly interest.</div></div></section>
+<section class="grid" aria-label="Results"><div class="kpi"><span>Estimated payoff time</span><b data-kpi="payoff_months">-</b></div><div class="kpi"><span>Estimated total interest</span><b data-kpi="estimated_interest">-</b></div><div class="kpi"><span>Estimated first-month interest</span><b data-kpi="monthly_interest">-</b></div></section>
+<div data-nova-ad="banner" class="ad-slot" aria-label="advertisement"><script async="async" data-cfasync="false" src="https://bauval.org/21/9b05ce60596e9f6cdb6f351f2e383499"></script></div>
+<section><h2>Estimated payment breakdown</h2><table><thead><tr><th>Part</th><th>Per month</th><th>Per year</th></tr></thead><tbody><tr><td>Interest</td><td data-cell="0-0">-</td><td data-cell="0-1">-</td></tr><tr><td>Principal</td><td data-cell="1-0">-</td><td data-cell="1-1">-</td></tr></tbody></table></section>
+<section><h2>How it works</h2><ul class="note"><li>This estimate uses first-month interest and principal to approximate payoff time and total interest; actual results depend on daily balances, payment timing, and changing balances.</li><li>It does not include fees, new purchases, rate changes, or a final partial payment, and it assumes the monthly payment exceeds monthly interest.</li></ul></section>
+<section><h2>Questions people ask</h2><h3>How does this calculator estimate payoff time?</h3><p>It estimates first-month interest from your balance and APR, subtracts that from your monthly payment, then divides the balance by the estimated principal payment.</p><h3>Why must my payment exceed monthly interest?</h3><p>If the payment does not cover estimated interest, the balance may not decrease, so this payoff estimate cannot be calculated meaningfully.</p><h3>Is the result an exact payoff schedule?</h3><p>No. It is a planning estimate; your issuer’s interest method, payment dates, and future card activity can change the actual payoff.</p></section>
+<p><a data-nova-guide href="https://novafinancehub810.blogspot.com/search?q=credit+card+payoff+calculator+bankrate" target="_blank" rel="noopener">Read the full guide</a></p>
+<p class="note">Estimates only, based on the numbers you type. This is not financial, tax or legal advice.</p>
+</main>
+<script>var E={"monthly_interest": "balance * apr / 1200", "monthly_principal": "monthly_payment - monthly_interest", "payoff_months": "balance / monthly_principal", "estimated_interest": "monthly_interest * payoff_months", "row_0_0": "monthly_interest", "row_0_1": "monthly_interest * 12", "row_1_0": "monthly_principal", "row_1_1": "monthly_principal * 12"};
+var F={"monthly_interest":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"monthly_principal":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"payoff_months":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({},{minimumFractionDigits:1,maximumFractionDigits:1})):'-'},"estimated_interest":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"row_0_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_0_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'}};
+var ln=Math.log,pow=Math.pow,sqrt=Math.sqrt,min=Math.min,max=Math.max,abs=Math.abs,floor=Math.floor,ceil=Math.ceil,exp=Math.exp,round=function(v,n){var m=Math.pow(10,n||0);return Math.round(v*m)/m};
+function calc(){var v={},ok=true;
+var x=parseFloat(document.getElementById("balance").value),m=document.getElementById("e_balance");
+if(isNaN(x)||x<0||x>1000000){m.textContent="Credit card balance must be between 0 and 1000000.";ok=false}else{m.textContent='';v["balance"]=x}
+var x=parseFloat(document.getElementById("apr").value),m=document.getElementById("e_apr");
+if(isNaN(x)||x<0||x>100){m.textContent="Annual percentage rate must be between 0 and 100.";ok=false}else{m.textContent='';v["apr"]=x}
+var x=parseFloat(document.getElementById("monthly_payment").value),m=document.getElementById("e_monthly_payment");
+if(isNaN(x)||x<1||x>1000000){m.textContent="Monthly payment must be between 1 and 1000000.";ok=false}else{m.textContent='';v["monthly_payment"]=x}
+if(!ok){return}var names=Object.keys(v),r=null;try{r=(new Function(names.join(","),"var out={};var monthly_interest=eval(E[\"monthly_interest\"]);out[\"monthly_interest\"]=monthly_interest;var monthly_principal=eval(E[\"monthly_principal\"]);out[\"monthly_principal\"]=monthly_principal;var payoff_months=eval(E[\"payoff_months\"]);out[\"payoff_months\"]=payoff_months;var estimated_interest=eval(E[\"estimated_interest\"]);out[\"estimated_interest\"]=estimated_interest;var row_0_0=eval(E[\"row_0_0\"]);out[\"row_0_0\"]=row_0_0;var row_0_1=eval(E[\"row_0_1\"]);out[\"row_0_1\"]=row_0_1;var row_1_0=eval(E[\"row_1_0\"]);out[\"row_1_0\"]=row_1_0;var row_1_1=eval(E[\"row_1_1\"]);out[\"row_1_1\"]=row_1_1;return out;")).apply(null,names.map(function(n){return v[n]}))}catch(err){return}
+var k=document.querySelector('[data-kpi="payoff_months"]');if(r&&k){k.textContent=F["payoff_months"](r["payoff_months"])}
+var k=document.querySelector('[data-kpi="estimated_interest"]');if(r&&k){k.textContent=F["estimated_interest"](r["estimated_interest"])}
+var k=document.querySelector('[data-kpi="monthly_interest"]');if(r&&k){k.textContent=F["monthly_interest"](r["monthly_interest"])}
+var t=document.querySelector('[data-cell="0-0"]');if(r&&t){t.textContent=F["row_0_0"](r["row_0_0"])}
+var t=document.querySelector('[data-cell="0-1"]');if(r&&t){t.textContent=F["row_0_1"](r["row_0_1"])}
+var t=document.querySelector('[data-cell="1-0"]');if(r&&t){t.textContent=F["row_1_0"](r["row_1_0"])}
+var t=document.querySelector('[data-cell="1-1"]');if(r&&t){t.textContent=F["row_1_1"](r["row_1_1"])}
+}['input','change'].forEach(function(ev){document.querySelectorAll('input[type=number]').forEach(function(el){el.addEventListener(ev,calc)})});calc();</script>
+</body>
+</html>
