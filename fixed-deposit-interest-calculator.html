@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed Deposit Interest Calculator</title>
+<meta name="description" content="Estimate the maturity value and interest earned on a fixed deposit using your deposit amount, annual rate, and term.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f1115;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:26px;margin:6px 0}h2{font-size:18px;margin:26px 0 10px}h3{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{background:#151922;border:1px solid #262c37;border-radius:12px;padding:12px}
+.field label{display:block;font-size:13px;color:#aab4c0;margin-bottom:6px}
+input[type=number]{width:100%;box-sizing:border-box;font-size:18px;padding:8px 10px;border-radius:8px;border:1px solid #333a47;background:#0f1115;color:#e6edf3}
+.err{color:#ff8a80;font-size:13px;min-height:1.1em;margin-top:4px}
+.hint{color:#8a94a3;font-size:13px;margin-top:4px}
+.kpi{background:#151922;border:1px solid #262c37;border-radius:12px;padding:14px}
+.kpi span{display:block;font-size:13px;color:#aab4c0}
+.kpi b{display:block;font-size:24px;color:#7ee0a3;margin-top:4px;overflow-wrap:anywhere}
+.ad-slot{margin:16px 0;min-height:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid #262c37;text-align:right;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left}
+.note{color:#aab4c0;font-size:14px}li{margin:4px 0}
+a[data-nova-guide]{color:#7ee0a3;font-weight:600}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.kpi b{font-size:18px}h1{font-size:22px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is fixed deposit interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator compounds the deposit at the stated nominal annual rate and selected compounding frequency."}}, {"@type": "Question", "name": "What does compounding frequency mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is the number of times interest is added to the deposit each year, such as 4 for quarterly."}}, {"@type": "Question", "name": "Is the maturity value guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an estimate based on the inputs and does not include taxes, fees, or product-specific terms."}}]}</script>
+</head>
+<body>
+<main class="wrap">
+<header><h1>Fixed Deposit Interest Calculator</h1><p>Estimate the maturity value and interest earned on a fixed deposit using your deposit amount, annual rate, and term.</p></header>
+<section class="grid" aria-label="Your numbers"><div class="field"><label for="deposit_amount">Deposit amount ($)</label><input type="number" id="deposit_amount" min="1" max="1000000" step="1" value="10000" inputmode="decimal"><div class="err" id="e_deposit_amount" role="alert"></div><div class="hint">The amount deposited at the start.</div></div><div class="field"><label for="annual_rate">Annual interest rate (%)</label><input type="number" id="annual_rate" min="0" max="100" step="0.01" value="5" inputmode="decimal"><div class="err" id="e_annual_rate" role="alert"></div><div class="hint">Enter the nominal annual rate.</div></div><div class="field"><label for="term_years">Term (years)</label><input type="number" id="term_years" min="1" max="50" step="1" value="3" inputmode="decimal"><div class="err" id="e_term_years" role="alert"></div><div class="hint">Whole number of years.</div></div><div class="field"><label for="compounds_per_year">Compounding frequency (times/year)</label><input type="number" id="compounds_per_year" min="1" max="365" step="1" value="4" inputmode="decimal"><div class="err" id="e_compounds_per_year" role="alert"></div><div class="hint">For example, 4 means quarterly compounding.</div></div></section>
+<section class="grid" aria-label="Results"><div class="kpi"><span>Estimated maturity value</span><b data-kpi="maturity_value">-</b></div><div class="kpi"><span>Interest earned</span><b data-kpi="interest_earned">-</b></div><div class="kpi"><span>Effective annual rate</span><b data-kpi="effective_annual_rate">-</b></div><div class="kpi"><span>Average interest per month</span><b data-kpi="monthly_interest_average">-</b></div></section>
+<div data-nova-ad="banner" class="ad-slot" aria-label="advertisement"><script async="async" data-cfasync="false" src="https://bauval.org/21/9b05ce60596e9f6cdb6f351f2e383499"></script></div>
+<section><h2>Deposit summary</h2><table><thead><tr><th>Part</th><th>Per month</th><th>Per year</th></tr></thead><tbody><tr><td>Average interest earned</td><td data-cell="0-0">-</td><td data-cell="0-1">-</td></tr><tr><td>Deposit principal</td><td data-cell="1-0">-</td><td data-cell="1-1">-</td></tr></tbody></table></section>
+<section><h2>How it works</h2><ul class="note"><li>Interest is estimated with compound interest: deposit amount × (1 + annual rate ÷ 100 ÷ compounding frequency)^(compounding frequency × term in years).</li><li>This estimate excludes taxes, fees, penalties, variable rates, and institution-specific rounding or payout rules.</li></ul></section>
+<section><h2>Questions people ask</h2><h3>How is fixed deposit interest calculated?</h3><p>This calculator compounds the deposit at the stated nominal annual rate and selected compounding frequency.</p><h3>What does compounding frequency mean?</h3><p>It is the number of times interest is added to the deposit each year, such as 4 for quarterly.</p><h3>Is the maturity value guaranteed?</h3><p>No. It is an estimate based on the inputs and does not include taxes, fees, or product-specific terms.</p></section>
+<p><a data-nova-guide href="https://novafinancehub810.blogspot.com/search?q=fixed+deposit+interest+calculator" target="_blank" rel="noopener">Read the full guide</a></p>
+<p class="note">Estimates only, based on the numbers you type. This is not financial, tax or legal advice.</p>
+</main>
+<script>var E={"maturity_value": "deposit_amount*pow(1+annual_rate/100/compounds_per_year,compounds_per_year*term_years)", "interest_earned": "maturity_value-deposit_amount", "effective_annual_rate": "(pow(1+annual_rate/100/compounds_per_year,compounds_per_year)-1)*100", "monthly_interest_average": "interest_earned/(term_years*12)", "row_0_0": "interest_earned/(term_years*12)", "row_0_1": "interest_earned/term_years", "row_1_0": "deposit_amount/(term_years*12)", "row_1_1": "deposit_amount/term_years"};
+var F={"maturity_value":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"interest_earned":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"effective_annual_rate":function(v){return (typeof v==='number'&&isFinite(v))?(v/100).toLocaleString('en-US',Object.assign({style:'percent'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"monthly_interest_average":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"row_0_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_0_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'}};
+var ln=Math.log,pow=Math.pow,sqrt=Math.sqrt,min=Math.min,max=Math.max,abs=Math.abs,floor=Math.floor,ceil=Math.ceil,exp=Math.exp,round=function(v,n){var m=Math.pow(10,n||0);return Math.round(v*m)/m};
+function calc(){var v={},ok=true;
+var x=parseFloat(document.getElementById("deposit_amount").value),m=document.getElementById("e_deposit_amount");
+if(isNaN(x)||x<1||x>1000000){m.textContent="Deposit amount must be between 1 and 1000000.";ok=false}else{m.textContent='';v["deposit_amount"]=x}
+var x=parseFloat(document.getElementById("annual_rate").value),m=document.getElementById("e_annual_rate");
+if(isNaN(x)||x<0||x>100){m.textContent="Annual interest rate must be between 0 and 100.";ok=false}else{m.textContent='';v["annual_rate"]=x}
+var x=parseFloat(document.getElementById("term_years").value),m=document.getElementById("e_term_years");
+if(isNaN(x)||x<1||x>50){m.textContent="Term must be between 1 and 50.";ok=false}else{m.textContent='';v["term_years"]=x}
+var x=parseFloat(document.getElementById("compounds_per_year").value),m=document.getElementById("e_compounds_per_year");
+if(isNaN(x)||x<1||x>365){m.textContent="Compounding frequency must be between 1 and 365.";ok=false}else{m.textContent='';v["compounds_per_year"]=x}
+if(!ok){return}var names=Object.keys(v),r=null;try{r=(new Function(names.join(","),"var out={};var maturity_value=eval(E[\"maturity_value\"]);out[\"maturity_value\"]=maturity_value;var interest_earned=eval(E[\"interest_earned\"]);out[\"interest_earned\"]=interest_earned;var effective_annual_rate=eval(E[\"effective_annual_rate\"]);out[\"effective_annual_rate\"]=effective_annual_rate;var monthly_interest_average=eval(E[\"monthly_interest_average\"]);out[\"monthly_interest_average\"]=monthly_interest_average;var row_0_0=eval(E[\"row_0_0\"]);out[\"row_0_0\"]=row_0_0;var row_0_1=eval(E[\"row_0_1\"]);out[\"row_0_1\"]=row_0_1;var row_1_0=eval(E[\"row_1_0\"]);out[\"row_1_0\"]=row_1_0;var row_1_1=eval(E[\"row_1_1\"]);out[\"row_1_1\"]=row_1_1;return out;")).apply(null,names.map(function(n){return v[n]}))}catch(err){return}
+var k=document.querySelector('[data-kpi="maturity_value"]');if(r&&k){k.textContent=F["maturity_value"](r["maturity_value"])}
+var k=document.querySelector('[data-kpi="interest_earned"]');if(r&&k){k.textContent=F["interest_earned"](r["interest_earned"])}
+var k=document.querySelector('[data-kpi="effective_annual_rate"]');if(r&&k){k.textContent=F["effective_annual_rate"](r["effective_annual_rate"])}
+var k=document.querySelector('[data-kpi="monthly_interest_average"]');if(r&&k){k.textContent=F["monthly_interest_average"](r["monthly_interest_average"])}
+var t=document.querySelector('[data-cell="0-0"]');if(r&&t){t.textContent=F["row_0_0"](r["row_0_0"])}
+var t=document.querySelector('[data-cell="0-1"]');if(r&&t){t.textContent=F["row_0_1"](r["row_0_1"])}
+var t=document.querySelector('[data-cell="1-0"]');if(r&&t){t.textContent=F["row_1_0"](r["row_1_0"])}
+var t=document.querySelector('[data-cell="1-1"]');if(r&&t){t.textContent=F["row_1_1"](r["row_1_1"])}
+}['input','change'].forEach(function(ev){document.querySelectorAll('input[type=number]').forEach(function(el){el.addEventListener(ev,calc)})});calc();</script>
+</body>
+</html>
