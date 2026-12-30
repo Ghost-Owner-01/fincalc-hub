@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/30/20 Budget Calculator</title>
+<meta name="description" content="Split your monthly take-home income into needs, wants, and savings using the 50/30/20 budgeting rule.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f1115;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:26px;margin:6px 0}h2{font-size:18px;margin:26px 0 10px}h3{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{background:#151922;border:1px solid #262c37;border-radius:12px;padding:12px}
+.field label{display:block;font-size:13px;color:#aab4c0;margin-bottom:6px}
+input[type=number]{width:100%;box-sizing:border-box;font-size:18px;padding:8px 10px;border-radius:8px;border:1px solid #333a47;background:#0f1115;color:#e6edf3}
+.err{color:#ff8a80;font-size:13px;min-height:1.1em;margin-top:4px}
+.hint{color:#8a94a3;font-size:13px;margin-top:4px}
+.kpi{background:#151922;border:1px solid #262c37;border-radius:12px;padding:14px}
+.kpi span{display:block;font-size:13px;color:#aab4c0}
+.kpi b{display:block;font-size:24px;color:#7ee0a3;margin-top:4px;overflow-wrap:anywhere}
+.ad-slot{margin:16px 0;min-height:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid #262c37;text-align:right;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left}
+.note{color:#aab4c0;font-size:14px}li{margin:4px 0}
+a[data-nova-guide]{color:#7ee0a3;font-weight:600}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.kpi b{font-size:18px}h1{font-size:22px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 50/30/20 budgeting rule?", "acceptedAnswer": {"@type": "Answer", "text": "It is a guideline that allocates 50% of take-home income to needs, 30% to wants, and 20% to savings and debt repayment."}}, {"@type": "Question", "name": "Should I use gross or take-home income?", "acceptedAnswer": {"@type": "Answer", "text": "Use monthly take-home income after taxes and payroll deductions."}}, {"@type": "Question", "name": "What counts as a need?", "acceptedAnswer": {"@type": "Answer", "text": "Needs generally include essential housing, utilities, groceries, transportation, insurance, and minimum debt payments."}}, {"@type": "Question", "name": "What if my allocations do not total 100%?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator shows the total allocation so you can see any amount left unassigned or allocated beyond your income."}}]}</script>
+</head>
+<body>
+<main class="wrap">
+<header><h1>50/30/20 Budget Calculator</h1><p>Split your monthly take-home income into needs, wants, and savings using the 50/30/20 budgeting rule.</p></header>
+<section class="grid" aria-label="Your numbers"><div class="field"><label for="monthly_income">Monthly take-home income ($)</label><input type="number" id="monthly_income" min="0" max="1000000" step="1" value="5000" inputmode="decimal"><div class="err" id="e_monthly_income" role="alert"></div><div class="hint">Enter income after taxes and deductions.</div></div><div class="field"><label for="needs_percent">Needs allocation (%)</label><input type="number" id="needs_percent" min="0" max="100" step="1" value="50" inputmode="decimal"><div class="err" id="e_needs_percent" role="alert"></div><div class="hint">Typical guideline: 50%.</div></div><div class="field"><label for="wants_percent">Wants allocation (%)</label><input type="number" id="wants_percent" min="0" max="100" step="1" value="30" inputmode="decimal"><div class="err" id="e_wants_percent" role="alert"></div><div class="hint">Typical guideline: 30%.</div></div><div class="field"><label for="savings_percent">Savings and debt allocation (%)</label><input type="number" id="savings_percent" min="0" max="100" step="1" value="20" inputmode="decimal"><div class="err" id="e_savings_percent" role="alert"></div><div class="hint">Typical guideline: 20%.</div></div></section>
+<section class="grid" aria-label="Results"><div class="kpi"><span>Monthly needs budget</span><b data-kpi="needs_monthly">-</b></div><div class="kpi"><span>Monthly wants budget</span><b data-kpi="wants_monthly">-</b></div><div class="kpi"><span>Monthly savings and debt budget</span><b data-kpi="savings_monthly">-</b></div><div class="kpi"><span>Total allocation</span><b data-kpi="allocation_total">-</b></div></section>
+<div data-nova-ad="banner" class="ad-slot" aria-label="advertisement"><script async="async" data-cfasync="false" src="https://bauval.org/21/9b05ce60596e9f6cdb6f351f2e383499"></script></div>
+<section><h2>Your 50/30/20 budget breakdown</h2><table><thead><tr><th>Part</th><th>Per month</th><th>Per year</th></tr></thead><tbody><tr><td>Needs</td><td data-cell="0-0">-</td><td data-cell="0-1">-</td></tr><tr><td>Wants</td><td data-cell="1-0">-</td><td data-cell="1-1">-</td></tr><tr><td>Savings and debt</td><td data-cell="2-0">-</td><td data-cell="2-1">-</td></tr></tbody></table></section>
+<section><h2>How it works</h2><ul class="note"><li>Each monthly budget is take-home income multiplied by that category&#x27;s allocation percentage; yearly budgets multiply the monthly amount by 12.</li><li>This estimate does not include taxes, irregular income, or adjustments for local costs and personal circumstances. Allocations need not add to 100%, so check the total allocation KPI.</li></ul></section>
+<section><h2>Questions people ask</h2><h3>What is the 50/30/20 budgeting rule?</h3><p>It is a guideline that allocates 50% of take-home income to needs, 30% to wants, and 20% to savings and debt repayment.</p><h3>Should I use gross or take-home income?</h3><p>Use monthly take-home income after taxes and payroll deductions.</p><h3>What counts as a need?</h3><p>Needs generally include essential housing, utilities, groceries, transportation, insurance, and minimum debt payments.</p><h3>What if my allocations do not total 100%?</h3><p>The calculator shows the total allocation so you can see any amount left unassigned or allocated beyond your income.</p></section>
+<p><a data-nova-guide href="https://novafinancehub810.blogspot.com/search?q=budget+50+30+20+calculator" target="_blank" rel="noopener">Read the full guide</a></p>
+<p class="note">Estimates only, based on the numbers you type. This is not financial, tax or legal advice.</p>
+</main>
+<script>var E={"needs_monthly": "monthly_income * needs_percent / 100", "wants_monthly": "monthly_income * wants_percent / 100", "savings_monthly": "monthly_income * savings_percent / 100", "needs_yearly": "needs_monthly * 12", "wants_yearly": "wants_monthly * 12", "savings_yearly": "savings_monthly * 12", "allocation_total": "needs_percent + wants_percent + savings_percent", "row_0_0": "needs_monthly", "row_0_1": "needs_yearly", "row_1_0": "wants_monthly", "row_1_1": "wants_yearly", "row_2_0": "savings_monthly", "row_2_1": "savings_yearly"};
+var F={"needs_monthly":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"wants_monthly":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"savings_monthly":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"needs_yearly":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"wants_yearly":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"savings_yearly":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:2,maximumFractionDigits:2})):'-'},"allocation_total":function(v){return (typeof v==='number'&&isFinite(v))?(v/100).toLocaleString('en-US',Object.assign({style:'percent'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_0_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_0_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_1_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_2_0":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'},"row_2_1":function(v){return (typeof v==='number'&&isFinite(v))?(v).toLocaleString('en-US',Object.assign({style:'currency',currency:'USD'},{minimumFractionDigits:0,maximumFractionDigits:0})):'-'}};
+var ln=Math.log,pow=Math.pow,sqrt=Math.sqrt,min=Math.min,max=Math.max,abs=Math.abs,floor=Math.floor,ceil=Math.ceil,exp=Math.exp,round=function(v,n){var m=Math.pow(10,n||0);return Math.round(v*m)/m};
+function calc(){var v={},ok=true;
+var x=parseFloat(document.getElementById("monthly_income").value),m=document.getElementById("e_monthly_income");
+if(isNaN(x)||x<0||x>1000000){m.textContent="Monthly take-home income must be between 0 and 1000000.";ok=false}else{m.textContent='';v["monthly_income"]=x}
+var x=parseFloat(document.getElementById("needs_percent").value),m=document.getElementById("e_needs_percent");
+if(isNaN(x)||x<0||x>100){m.textContent="Needs allocation must be between 0 and 100.";ok=false}else{m.textContent='';v["needs_percent"]=x}
+var x=parseFloat(document.getElementById("wants_percent").value),m=document.getElementById("e_wants_percent");
+if(isNaN(x)||x<0||x>100){m.textContent="Wants allocation must be between 0 and 100.";ok=false}else{m.textContent='';v["wants_percent"]=x}
+var x=parseFloat(document.getElementById("savings_percent").value),m=document.getElementById("e_savings_percent");
+if(isNaN(x)||x<0||x>100){m.textContent="Savings and debt allocation must be between 0 and 100.";ok=false}else{m.textContent='';v["savings_percent"]=x}
+if(!ok){return}var names=Object.keys(v),r=null;try{r=(new Function(names.join(","),"var out={};var needs_monthly=eval(E[\"needs_monthly\"]);out[\"needs_monthly\"]=needs_monthly;var wants_monthly=eval(E[\"wants_monthly\"]);out[\"wants_monthly\"]=wants_monthly;var savings_monthly=eval(E[\"savings_monthly\"]);out[\"savings_monthly\"]=savings_monthly;var needs_yearly=eval(E[\"needs_yearly\"]);out[\"needs_yearly\"]=needs_yearly;var wants_yearly=eval(E[\"wants_yearly\"]);out[\"wants_yearly\"]=wants_yearly;var savings_yearly=eval(E[\"savings_yearly\"]);out[\"savings_yearly\"]=savings_yearly;var allocation_total=eval(E[\"allocation_total\"]);out[\"allocation_total\"]=allocation_total;var row_0_0=eval(E[\"row_0_0\"]);out[\"row_0_0\"]=row_0_0;var row_0_1=eval(E[\"row_0_1\"]);out[\"row_0_1\"]=row_0_1;var row_1_0=eval(E[\"row_1_0\"]);out[\"row_1_0\"]=row_1_0;var row_1_1=eval(E[\"row_1_1\"]);out[\"row_1_1\"]=row_1_1;var row_2_0=eval(E[\"row_2_0\"]);out[\"row_2_0\"]=row_2_0;var row_2_1=eval(E[\"row_2_1\"]);out[\"row_2_1\"]=row_2_1;return out;")).apply(null,names.map(function(n){return v[n]}))}catch(err){return}
+var k=document.querySelector('[data-kpi="needs_monthly"]');if(r&&k){k.textContent=F["needs_monthly"](r["needs_monthly"])}
+var k=document.querySelector('[data-kpi="wants_monthly"]');if(r&&k){k.textContent=F["wants_monthly"](r["wants_monthly"])}
+var k=document.querySelector('[data-kpi="savings_monthly"]');if(r&&k){k.textContent=F["savings_monthly"](r["savings_monthly"])}
+var k=document.querySelector('[data-kpi="allocation_total"]');if(r&&k){k.textContent=F["allocation_total"](r["allocation_total"])}
+var t=document.querySelector('[data-cell="0-0"]');if(r&&t){t.textContent=F["row_0_0"](r["row_0_0"])}
+var t=document.querySelector('[data-cell="0-1"]');if(r&&t){t.textContent=F["row_0_1"](r["row_0_1"])}
+var t=document.querySelector('[data-cell="1-0"]');if(r&&t){t.textContent=F["row_1_0"](r["row_1_0"])}
+var t=document.querySelector('[data-cell="1-1"]');if(r&&t){t.textContent=F["row_1_1"](r["row_1_1"])}
+var t=document.querySelector('[data-cell="2-0"]');if(r&&t){t.textContent=F["row_2_0"](r["row_2_0"])}
+var t=document.querySelector('[data-cell="2-1"]');if(r&&t){t.textContent=F["row_2_1"](r["row_2_1"])}
+}['input','change'].forEach(function(ev){document.querySelectorAll('input[type=number]').forEach(function(el){el.addEventListener(ev,calc)})});calc();</script>
+</body>
+</html>
